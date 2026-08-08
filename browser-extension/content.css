@@ -1,0 +1,14 @@
+/* Highlight style for the word currently being spoken.
+   No overlay panel anymore - this highlights words directly
+   where they already appear in the page. */
+
+.sra-word {
+  transition: background-color 0.15s ease;
+  border-radius: 3px;
+}
+
+.sra-highlight {
+  background-color: #f2a900;
+  color: #000;
+  font-weight: 600;
+}
