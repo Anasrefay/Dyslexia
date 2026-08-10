@@ -113,6 +113,55 @@ function wrapWordsInPlace(root) {
 }
 
 // ---------- Read the text aloud ----------
+// ---------- Send extracted text to the backend and show the simplified version ----------
+// Runs the full pipeline: POST /documents/ -> POST /documents/{id}/process/
+// -> poll GET /documents/{id}/processed/ until the simplified text is ready.
+function requestProcessedText(text) {
+  chrome.runtime.sendMessage(
+    { action: "processText", payload: { text } },
+    (response) => {
+      if (chrome.runtime.lastError) {
+        console.warn("Could not reach background script:", chrome.runtime.lastError.message);
+        return;
+      }
+      if (response && response.ok && response.data && response.data.simplified_text) {
+        renderSimplifiedText(response.data.simplified_text);
+      } else {
+        console.warn("Simplified text not shown:", response && response.message);
+      }
+    }
+  );
+}
+
+// Replaces the visible page content with the backend's simplified text.
+// Does NOT interrupt reading that's already happening - it just updates
+// what's shown on the page. The next time Start is pressed, it will read
+// this simplified version.
+function renderSimplifiedText(simplifiedText) {
+  if (!readingContainer) return;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "sra-simplified-wrapper";
+
+  const label = document.createElement("p");
+  label.className = "sra-simplified-label";
+  label.textContent = "Simplified for easier reading:";
+  wrapper.appendChild(label);
+
+  simplifiedText
+    .split(/\n+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .forEach((paragraph) => {
+      const p = document.createElement("p");
+      p.textContent = paragraph;
+      wrapper.appendChild(p);
+    });
+
+  readingContainer.innerHTML = "";
+  readingContainer.appendChild(wrapper);
+}
+
 function startReading() {
   // Guard 1: don't start a second reading while one is already in progress
   if (isReading) {
@@ -151,6 +200,11 @@ function startReading() {
   utterance = new SpeechSynthesisUtterance(text);
   utterance.rate = 1;
   utterance.pitch = 1;
+
+  // Send the extracted text to the backend for AI processing, and display
+  // the simplified version on the page once it's ready. Runs in parallel
+  // with reading - it never blocks or delays the speech.
+  requestProcessedText(text);
 
   utterance.onboundary = (event) => {
     if (event.name === "word") {

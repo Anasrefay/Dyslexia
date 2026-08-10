@@ -12,3 +12,24 @@
   color: #000;
   font-weight: 600;
 }
+
+.sra-simplified-wrapper {
+  font-family: Arial, sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0.3px;
+  font-size: 18px;
+  max-width: 760px;
+}
+
+.sra-simplified-wrapper p {
+  margin: 0 0 14px 0;
+}
+
+.sra-simplified-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #d99400;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}

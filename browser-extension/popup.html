@@ -4,13 +4,42 @@
   <meta charset="UTF-8" />
   <title>Reading Assistant</title>
   <link rel="stylesheet" href="popup.css" />
-  
 </head>
 <body>
   <h1>Smart Reading Assistant</h1>
-  <p class="subtitle">Read this page aloud</p>
 
-  <div class="controls">
+  <!-- Shown when the user is NOT logged in -->
+  <div id="authSection">
+    <div class="authToggle">
+      <button type="button" id="showLoginBtn" class="toggleBtn active">Log In</button>
+      <button type="button" id="showSignupBtn" class="toggleBtn">Sign Up</button>
+    </div>
+
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+      <button type="submit">Log In</button>
+    </form>
+
+    <form id="signupForm" hidden>
+      <input type="text" id="signupUsername" placeholder="Username" required />
+      <input type="email" id="signupEmail" placeholder="Email" required />
+      <input type="password" id="signupPassword" placeholder="Password" required />
+      <input type="password" id="signupConfirmPassword" placeholder="Re-type password" required />
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <p id="authStatus" class="status" hidden></p>
+  </div>
+
+  <!-- Shown when the user IS logged in -->
+  <div id="loggedInBar" hidden>
+    <span id="userEmailLabel"></span>
+    <button id="logoutBtn" class="linkBtn">Log out</button>
+  </div>
+
+  <div class="controls" id="readingControls" hidden>
+    <p class="subtitle">Read this page aloud</p>
     <button id="startBtn">▶ Start</button>
     <button id="pauseBtn">⏸ Pause</button>
     <button id="resumeBtn">⏵ Resume</button>

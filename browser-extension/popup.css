@@ -1,20 +1,38 @@
 body {
-  width: 220px;
+  width: 240px;
   font-family: Arial, sans-serif;
   padding: 16px;
   background: #fdf6e3;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 h1 {
   font-size: 16px;
-  margin: 0 0 4px 0;
+  margin: 0 0 10px 0;
   color: #333;
 }
 
 .subtitle {
   font-size: 12px;
   color: #666;
-  margin: 0 0 12px 0;
+  margin: 0 0 10px 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+input {
+  padding: 8px 10px;
+  border: 1px solid #e0cfa0;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fffdf7;
 }
 
 .controls {
@@ -35,6 +53,65 @@ button {
 
 button:hover {
   background: #d99400;
+}
+
+.linkBtn {
+  background: none;
+  color: #b3261e;
+  padding: 0;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.linkBtn:hover {
+  background: none;
+  color: #8c1f18;
+}
+
+.switchLink {
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+  margin: 4px 0 0 0;
+}
+
+.switchLink a {
+  color: #d99400;
+  text-decoration: none;
+}
+
+.authToggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.toggleBtn {
+  flex: 1;
+  background: #f3e6c8;
+  color: #8a6d1f;
+}
+
+.toggleBtn.active {
+  background: #f2a900;
+  color: #fff;
+}
+
+.toggleBtn:hover {
+  background: #e6d3a0;
+}
+
+.toggleBtn.active:hover {
+  background: #d99400;
+}
+
+#loggedInBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #555;
 }
 
 .status {
